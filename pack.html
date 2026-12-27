@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Reset Planner 2027 - Expanded Pack - Fullstacks</title>
+<meta name="description" content="The expanded New Year Reset Planner 2027 pack: five printable pages for your goals, money, bills, weekly review, and habits. From Fullstacks.us.">
+<style>
+  :root{
+    --ink:#17202a; --muted:#5b6b7a; --line:#d7dee5; --accent:#0f766e; --accent2:#f59e0b;
+    --bg:#eef2f5; --card:#ffffff; --soft:#f3f7f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .toolbar{max-width:880px;margin:18px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .toolbar .left{font-size:13px;color:var(--muted)}
+  .toolbar .packname{font-weight:700;color:var(--ink);display:block;font-size:14px}
+  .btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+  .btn.secondary{background:#fff;color:var(--ink)}
+  .btn:hover{opacity:.88}
+  .saved{font-size:12px;color:var(--accent);min-height:16px}
+  .page{max-width:880px;margin:12px auto 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px 20px;box-shadow:0 8px 30px rgba(20,35,50,.08)}
+  header{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid var(--accent);padding-bottom:10px}
+  h1{margin:0;font-size:26px;line-height:1.05;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+  .brand{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+  .brand strong{display:block;font-size:15px;color:var(--ink)}
+  h2{margin:14px 0 7px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  h2 small{letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+  input[type=text],input[type=number],textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:34px}
+  input:focus,textarea:focus{outline:2px solid rgba(15,118,110,.35);border-color:var(--accent)}
+  /* page 1: reset */
+  .goal{display:grid;grid-template-columns:28px 1.4fr 1fr 1fr .7fr;gap:8px;align-items:end;margin-bottom:8px}
+  .goal .num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-bottom:4px}
+  .money{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .money .cell{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px}
+  .money input{background:#fff}
+  .sss .cell{border-top:4px solid var(--accent);background:var(--soft);border-radius:10px;padding:9px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sss .cell.stop{border-top-color:#dc2626}.sss .cell.start{border-top-color:var(--accent)}.sss .cell.keep{border-top-color:var(--accent2)}
+  .week{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+  .day{display:flex;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:5px 0}
+  .day input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto;margin:0;padding:0}
+  .day .dow{width:86px;flex:0 0 auto;font-size:12.5px;font-weight:700}
+  .day .dow span{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+  .day input[type=text]{border:none;border-radius:0;padding:5px 2px;font-size:13.5px}
+  .day input[type=text]:focus{outline:none;border-bottom:2px solid var(--accent)}
+  /* page 2: month-by-month tracker */
+  .months{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+  .month{border:1px solid var(--line);border-radius:10px;padding:7px 10px 8px;background:var(--soft);break-inside:avoid}
+  .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .mname{font-weight:700;font-size:14px;color:var(--accent)}
+  .mcheck{margin:0;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+  .mcheck input{width:15px;height:15px;accent-color:var(--accent);margin:0;padding:0}
+  .month label{font-size:9.5px;margin-bottom:2px}
+  .month input[type=text]{padding:5px 7px;font-size:12.5px;border-radius:6px}
+  /* pages 3 and 4: tables and compact fields */
+  .tablewrap{overflow-x:auto}
+  table.wt{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.wt th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:4px 5px;border-bottom:2px solid var(--line);font-weight:600}
+  table.wt th.c{text-align:center}
+  table.wt td{padding:3px 4px;border-bottom:1px solid var(--line)}
+  table.wt td input{font-size:12.5px;padding:5px 6px;border-radius:6px}
+  table.wt td.chk{text-align:center}
+  table.wt td.chk input{width:16px;height:16px;accent-color:var(--accent);vertical-align:middle;margin:0;padding:0}
+  table.wt tr.totalrow td{border-bottom:2px solid var(--ink);padding-top:5px}
+  table.wt tr.totalrow .totlabel{font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .goalhead,.goalrow{display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:8px}
+  .goalhead{margin-bottom:6px}
+  .goalrow{margin-bottom:6px}
+  .goalrow .gnum{display:none}
+  .compact input[type=text],.compact input[type=number]{padding:6px 8px;font-size:13px}
+  /* page 5: habit tracker */
+  table.ht{width:100%;border-collapse:collapse;table-layout:fixed;min-width:660px}
+  table.ht th{font-size:8.5px;color:var(--muted);font-weight:600;padding:2px 0;text-align:center;border-bottom:2px solid var(--line)}
+  table.ht th.hname{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding-left:4px}
+  table.ht td{border-bottom:1px solid var(--line);padding:2px 0;text-align:center;height:27px}
+  table.ht td.hname{padding:2px 4px;text-align:left}
+  table.ht td.hname input{border:1px solid transparent;background:var(--soft);border-radius:6px;padding:4px 5px;font-size:12.5px}
+  table.ht td.hname input:focus{background:#fff;border-color:var(--accent)}
+  table.ht td input[type=checkbox]{width:13px;height:13px;margin:0;padding:0;accent-color:var(--accent);vertical-align:middle}
+  table.ht td.total input{font-size:12px;padding:4px 2px;text-align:center;border-radius:6px}
+  .page footer{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:14px;font-size:12px;color:var(--muted)}
+  .page footer strong{color:var(--ink)}
+  @media (max-width:720px){
+    .grid2,.grid3,.grid4,.week,.months{grid-template-columns:1fr}
+    .money{grid-template-columns:1fr 1fr}
+    .goal{grid-template-columns:28px 1fr}
+    .goalhead{display:none}
+    .goalrow{grid-template-columns:1fr}
+    header{flex-direction:column}.brand{text-align:left}
+  }
+  @media print{
+    @page{size:letter;margin:.45in}
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .toolbar{display:none !important}
+    .page{max-width:none;margin:0;border:none;box-shadow:none;border-radius:0;padding:0;break-after:page;page-break-after:always}
+    .page:last-of-type{break-after:auto;page-break-after:auto}
+    .tablewrap{overflow:visible}
+    table.ht{min-width:0}
+    .page header{padding-bottom:8px}
+    h1{font-size:23px} h2{margin:8px 0 4px}
+    .sub{font-size:11.5px;margin-top:4px}
+    input[type=text],input[type=number],textarea{padding:5px 7px}
+    .page footer{margin-top:8px;padding-top:8px;font-size:11.5px}
+    input,textarea{border-color:#bbb}
+    .goal{margin-bottom:6px}
+    .money .cell,.sss .cell{padding:7px}
+    .day{padding:3px 0}
+    .month{padding:5px 8px 6px}
+    .mhead{margin-bottom:2px}
+    .month label{font-size:9px;margin-bottom:1px}
+    .month input[type=text]{padding:4px 6px;font-size:12px}
+    .months{gap:6px 10px}
+    table.wt td{padding:2px 4px}
+    table.wt td input{padding:4px 6px}
+    table.ht td{height:25px}
+    .month input[type=text],table.wt td input,.compact input{border-color:#bbb}
+    table.ht td.hname input{background:#fff;border-color:#bbb}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="left">
+    <span class="packname">New Year Reset Planner 2027 - Expanded Pack</span>
+    5 pages. Fills in here. Saves on this device. Nothing is uploaded. <span class="saved" id="savedNote"></span>
+  </div>
+  <div>
+    <button class="btn secondary" id="clearBtn" type="button">Clear all</button>
+    <button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+  </div>
+</div>
+
+<!-- Page 1: one page reset (same as the free planner) -->
+<section class="page" id="page1">
+  <header>
+    <div>
+      <h1>New Year Reset <span>Planner 2027</span></h1>
+      <p class="sub">One page. Three goals, one money reset, and seven first steps. Done beats perfect.</p>
+    </div>
+    <div class="brand"><strong>Fullstacks.us</strong>Expanded pack - Page 1 of 5</div>
+  </header>
+
+  <div class="grid2" style="margin-top:14px">
+    <div><label for="name">Name</label><input type="text" id="name" data-save placeholder="Your name"></div>
+    <div><label for="word">Word of the year</label><input type="text" id="word" data-save placeholder="One word that decides hard choices"></div>
+  </div>
+  <div style="margin-top:10px"><label for="outcome">The one outcome that would make 2027 a win</label><input type="text" id="outcome" data-save placeholder="If only one thing changes this year, it is this"></div>
+
+  <h2>1. Three goals <small>- specific enough that you can tell if you hit them</small></h2>
+  <div class="goal"><div class="num">1</div>
+    <div><label for="g1">Goal</label><input type="text" data-save id="g1" placeholder="Goal"></div>
+    <div><label for="g1why">Why it matters</label><input type="text" data-save id="g1why" placeholder="Why"></div>
+    <div><label for="g1step">First step</label><input type="text" data-save id="g1step" placeholder="Small, this week"></div>
+    <div><label for="g1by">By when</label><input type="text" data-save id="g1by" placeholder="Date"></div>
+  </div>
+  <div class="goal"><div class="num">2</div>
+    <div><label for="g2">Goal</label><input type="text" data-save id="g2" placeholder="Goal"></div>
+    <div><label for="g2why">Why it matters</label><input type="text" data-save id="g2why" placeholder="Why"></div>
+    <div><label for="g2step">First step</label><input type="text" data-save id="g2step" placeholder="Small, this week"></div>
+    <div><label for="g2by">By when</label><input type="text" data-save id="g2by" placeholder="Date"></div>
+  </div>
+  <div class="goal"><div class="num">3</div>
+    <div><label for="g3">Goal</label><input type="text" data-save id="g3" placeholder="Goal"></div>
+    <div><label for="g3why">Why it matters</label><input type="text" data-save id="g3why" placeholder="Why"></div>
+    <div><label for="g3step">First step</label><input type="text" data-save id="g3step" placeholder="Small, this week"></div>
+    <div><label for="g3by">By when</label><input type="text" data-save id="g3by" placeholder="Date"></div>
+  </div>
+
+  <h2>2. Money reset <small>- four numbers, no spreadsheet required</small></h2>
+  <div class="money">
+    <div class="cell"><label for="save">Save by Dec 31, 2027 ($)</label><input type="number" min="0" data-save id="save" placeholder="0"></div>
+    <div class="cell"><label for="debt">Debt to pay off ($)</label><input type="number" min="0" data-save id="debt" placeholder="0"></div>
+    <div class="cell"><label for="income">Income goal for 2027 ($)</label><input type="number" min="0" data-save id="income" placeholder="0"></div>
+    <div class="cell"><label for="monthly">Monthly amount to move ($)</label><input type="number" min="0" data-save id="monthly" placeholder="0"></div>
+  </div>
+  <div style="margin-top:10px"><label for="moneymove">One money move I will make in January</label><input type="text" data-save id="moneymove" placeholder="Example: cancel two subscriptions and move the money to savings on payday"></div>
+
+  <h2>3. Stop / Start / Keep</h2>
+  <div class="grid3 sss">
+    <div class="cell stop"><label for="stop">Stop</label><textarea data-save id="stop" placeholder="One thing that costs time or money and gives nothing back"></textarea></div>
+    <div class="cell start"><label for="start">Start</label><textarea data-save id="start" placeholder="One small habit that supports the goals above"></textarea></div>
+    <div class="cell keep"><label for="keep">Keep</label><textarea data-save id="keep" placeholder="One thing from 2026 that worked. Protect it."></textarea></div>
+  </div>
+
+  <h2>4. First week actions <small>- Jan 1 to Jan 7, 2027. One action a day is enough.</small></h2>
+  <div class="week">
+    <div class="day"><input type="checkbox" data-save id="d0done" aria-label="Done Friday Jan 1"><div class="dow">Friday<span>Jan 1, 2027</span></div><input type="text" data-save id="d0" placeholder="One action"></div>
+    <div class="day"><input type="checkbox" data-save id="d1done" aria-label="Done Saturday Jan 2"><div class="dow">Saturday<span>Jan 2, 2027</span></div><input type="text" data-save id="d1" placeholder="One action"></div>
+    <div class="day"><input type="checkbox" data-save id="d2done" aria-label="Done Sunday Jan 3"><div class="dow">Sunday<span>Jan 3, 2027</span></div><input type="text" data-save id="d2" placeholder="One action"></div>
+    <div class="day"><input type="checkbox" data-save id="d3done" aria-label="Done Monday Jan 4"><div class="dow">Monday<span>Jan 4, 2027</span></div><input type="text" data-save id="d3" placeholder="One action"></div>
+    <div class="day"><input type="checkbox" data-save id="d4done" aria-label="Done Tuesday Jan 5"><div class="dow">Tuesday<span>Jan 5, 2027</span></div><input type="text" data-save id="d4" placeholder="One action"></div>
+    <div class="day"><input type="checkbox" data-save id="d5done" aria-label="Done Wednesday Jan 6"><div class="dow">Wednesday<span>Jan 6, 2027</span></div><input type="text" data-save id="d5" placeholder="One action"></div>
+    <div class="day"><input type="checkbox" data-save id="d6done" aria-label="Done Thursday Jan 7"><div class="dow">Thursday<span>Jan 7, 2027</span></div><input type="text" data-save id="d6" placeholder="One action"></div>
+  </div>
+
+  <footer>
+    <div><strong>Check back in:</strong> 30 days - 60 days - 90 days. Put those dates in your calendar before you put this page away.</div>
+    <div style="text-align:right">Made by <strong>Fullstacks.us</strong><br>Page 1 of 5</div>
+  </footer>
+</section>
+
+<!-- Page 2: 2027 month-by-month goal tracker -->
+<section class="page" id="page2">
+  <header>
+    <div>
+      <h1>2027 <span>Month-by-Month Goal Tracker</span></h1>
+      <p class="sub">One goal a month. Write what done looks like, the first action, and tick the month when you finish.</p>
+    </div>
+    <div class="brand"><strong>Fullstacks.us</strong>Expanded pack - Page 2 of 5</div>
+  </header>
+
+  <div class="grid2" style="margin-top:12px">
+    <div><label for="p2word">Word of the year</label><input type="text" data-save id="p2word" placeholder="One word that decides hard choices"></div>
+    <div><label for="p2outcome">The one outcome that would make 2027 a win</label><input type="text" data-save id="p2outcome" placeholder="If only one thing changes this year, it is this"></div>
+  </div>
+
+  <h2>Twelve months <small>- January to December 2027</small></h2>
+  <div class="months">
+    <div class="month">
+      <div class="mhead"><span class="mname">January</span><label class="mcheck"><input type="checkbox" data-save id="janDone"> Done</label></div>
+      <div><label for="janGoal">Goal this month</label><input type="text" data-save id="janGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="janAction">First action</label><input type="text" data-save id="janAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">February</span><label class="mcheck"><input type="checkbox" data-save id="febDone"> Done</label></div>
+      <div><label for="febGoal">Goal this month</label><input type="text" data-save id="febGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="febAction">First action</label><input type="text" data-save id="febAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">March</span><label class="mcheck"><input type="checkbox" data-save id="marDone"> Done</label></div>
+      <div><label for="marGoal">Goal this month</label><input type="text" data-save id="marGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="marAction">First action</label><input type="text" data-save id="marAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">April</span><label class="mcheck"><input type="checkbox" data-save id="aprDone"> Done</label></div>
+      <div><label for="aprGoal">Goal this month</label><input type="text" data-save id="aprGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="aprAction">First action</label><input type="text" data-save id="aprAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">May</span><label class="mcheck"><input type="checkbox" data-save id="mayDone"> Done</label></div>
+      <div><label for="mayGoal">Goal this month</label><input type="text" data-save id="mayGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="mayAction">First action</label><input type="text" data-save id="mayAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">June</span><label class="mcheck"><input type="checkbox" data-save id="junDone"> Done</label></div>
+      <div><label for="junGoal">Goal this month</label><input type="text" data-save id="junGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="junAction">First action</label><input type="text" data-save id="junAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">July</span><label class="mcheck"><input type="checkbox" data-save id="julDone"> Done</label></div>
+      <div><label for="julGoal">Goal this month</label><input type="text" data-save id="julGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="julAction">First action</label><input type="text" data-save id="julAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">August</span><label class="mcheck"><input type="checkbox" data-save id="augDone"> Done</label></div>
+      <div><label for="augGoal">Goal this month</label><input type="text" data-save id="augGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="augAction">First action</label><input type="text" data-save id="augAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">September</span><label class="mcheck"><input type="checkbox" data-save id="sepDone"> Done</label></div>
+      <div><label for="sepGoal">Goal this month</label><input type="text" data-save id="sepGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="sepAction">First action</label><input type="text" data-save id="sepAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">October</span><label class="mcheck"><input type="checkbox" data-save id="octDone"> Done</label></div>
+      <div><label for="octGoal">Goal this month</label><input type="text" data-save id="octGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="octAction">First action</label><input type="text" data-save id="octAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">November</span><label class="mcheck"><input type="checkbox" data-save id="novDone"> Done</label></div>
+      <div><label for="novGoal">Goal this month</label><input type="text" data-save id="novGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="novAction">First action</label><input type="text" data-save id="novAction" placeholder="Small step in week 1"></div>
+    </div>
+    <div class="month">
+      <div class="mhead"><span class="mname">December</span><label class="mcheck"><input type="checkbox" data-save id="decDone"> Done</label></div>
+      <div><label for="decGoal">Goal this month</label><input type="text" data-save id="decGoal" placeholder="What done looks like"></div>
+      <div style="margin-top:4px"><label for="decAction">First action</label><input type="text" data-save id="decAction" placeholder="Small step in week 1"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div><strong>Missed a month?</strong> Do not restart the year. Pick the next month and write one small action.</div>
+    <div style="text-align:right">Made by <strong>Fullstacks.us</strong><br>Page 2 of 5</div>
+  </footer>
+</section>
+
+<!-- Page 3: debt and bills reset worksheet -->
+<section class="page" id="page3">
+  <header>
+    <div>
+      <h1>Debt and <span>Bills Reset Worksheet</span></h1>
+      <p class="sub">List what you owe, list what comes out each month, then pick one money move for January.</p>
+    </div>
+    <div class="brand"><strong>Fullstacks.us</strong>Expanded pack - Page 3 of 5</div>
+  </header>
+
+  <h2>1. Debts <small>- smallest balance first or highest rate first. Pick one order and stay with it.</small></h2>
+  <div class="tablewrap">
+    <table class="wt">
+      <colgroup><col style="width:30%"><col style="width:18%"><col style="width:14%"><col style="width:20%"><col style="width:18%"></colgroup>
+      <thead><tr><th>Debt</th><th>Balance ($)</th><th>Rate (%)</th><th>Min payment ($)</th><th>Payoff order</th></tr></thead>
+      <tbody>
+        <tr><td><input type="text" data-save id="debt1name" aria-label="Debt 1 name"></td><td><input type="number" min="0" data-save id="debt1bal" aria-label="Debt 1 balance"></td><td><input type="number" min="0" step="0.01" data-save id="debt1rate" aria-label="Debt 1 interest rate"></td><td><input type="number" min="0" data-save id="debt1min" aria-label="Debt 1 minimum payment"></td><td><input type="number" min="1" data-save id="debt1order" aria-label="Debt 1 payoff order"></td></tr>
+        <tr><td><input type="text" data-save id="debt2name" aria-label="Debt 2 name"></td><td><input type="number" min="0" data-save id="debt2bal" aria-label="Debt 2 balance"></td><td><input type="number" min="0" step="0.01" data-save id="debt2rate" aria-label="Debt 2 interest rate"></td><td><input type="number" min="0" data-save id="debt2min" aria-label="Debt 2 minimum payment"></td><td><input type="number" min="1" data-save id="debt2order" aria-label="Debt 2 payoff order"></td></tr>
+        <tr><td><input type="text" data-save id="debt3name" aria-label="Debt 3 name"></td><td><input type="number" min="0" data-save id="debt3bal" aria-label="Debt 3 balance"></td><td><input type="number" min="0" step="0.01" data-save id="debt3rate" aria-label="Debt 3 interest rate"></td><td><input type="number" min="0" data-save id="debt3min" aria-label="Debt 3 minimum payment"></td><td><input type="number" min="1" data-save id="debt3order" aria-label="Debt 3 payoff order"></td></tr>
+        <tr><td><input type="text" data-save id="debt4name" aria-label="Debt 4 name"></td><td><input type="number" min="0" data-save id="debt4bal" aria-label="Debt 4 balance"></td><td><input type="number" min="0" step="0.01" data-save id="debt4rate" aria-label="Debt 4 interest rate"></td><td><input type="number" min="0" data-save id="debt4min" aria-label="Debt 4 minimum payment"></td><td><input type="number" min="1" data-save id="debt4order" aria-label="Debt 4 payoff order"></td></tr>
+        <tr><td><input type="text" data-save id="debt5name" aria-label="Debt 5 name"></td><td><input type="number" min="0" data-save id="debt5bal" aria-label="Debt 5 balance"></td><td><input type="number" min="0" step="0.01" data-save id="debt5rate" aria-label="Debt 5 interest rate"></td><td><input type="number" min="0" data-save id="debt5min" aria-label="Debt 5 minimum payment"></td><td><input type="number" min="1" data-save id="debt5order" aria-label="Debt 5 payoff order"></td></tr>
+        <tr class="totalrow"><td class="totlabel">Total</td><td><input type="number" min="0" data-save id="debtTotBal" aria-label="Total debt balance"></td><td></td><td><input type="number" min="0" data-save id="debtTotMin" aria-label="Total minimum payments"></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Monthly bills <small>- every fixed bill and subscription that comes out each month</small></h2>
+  <div class="tablewrap">
+    <table class="wt">
+      <colgroup><col style="width:32%"><col style="width:13%"><col style="width:15%"><col style="width:12%"><col style="width:28%"></colgroup>
+      <thead><tr><th>Bill</th><th>Due date</th><th>Amount ($)</th><th class="c">Autopay</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><input type="text" data-save id="bill1name" aria-label="Bill 1 name"></td><td><input type="text" data-save id="bill1due" aria-label="Bill 1 due date"></td><td><input type="number" min="0" data-save id="bill1amt" aria-label="Bill 1 amount"></td><td class="chk"><input type="checkbox" data-save id="bill1auto" aria-label="Bill 1 autopay"></td><td><input type="text" data-save id="bill1note" aria-label="Bill 1 notes"></td></tr>
+        <tr><td><input type="text" data-save id="bill2name" aria-label="Bill 2 name"></td><td><input type="text" data-save id="bill2due" aria-label="Bill 2 due date"></td><td><input type="number" min="0" data-save id="bill2amt" aria-label="Bill 2 amount"></td><td class="chk"><input type="checkbox" data-save id="bill2auto" aria-label="Bill 2 autopay"></td><td><input type="text" data-save id="bill2note" aria-label="Bill 2 notes"></td></tr>
+        <tr><td><input type="text" data-save id="bill3name" aria-label="Bill 3 name"></td><td><input type="text" data-save id="bill3due" aria-label="Bill 3 due date"></td><td><input type="number" min="0" data-save id="bill3amt" aria-label="Bill 3 amount"></td><td class="chk"><input type="checkbox" data-save id="bill3auto" aria-label="Bill 3 autopay"></td><td><input type="text" data-save id="bill3note" aria-label="Bill 3 notes"></td></tr>
+        <tr><td><input type="text" data-save id="bill4name" aria-label="Bill 4 name"></td><td><input type="text" data-save id="bill4due" aria-label="Bill 4 due date"></td><td><input type="number" min="0" data-save id="bill4amt" aria-label="Bill 4 amount"></td><td class="chk"><input type="checkbox" data-save id="bill4auto" aria-label="Bill 4 autopay"></td><td><input type="text" data-save id="bill4note" aria-label="Bill 4 notes"></td></tr>
+        <tr><td><input type="text" data-save id="bill5name" aria-label="Bill 5 name"></td><td><input type="text" data-save id="bill5due" aria-label="Bill 5 due date"></td><td><input type="number" min="0" data-save id="bill5amt" aria-label="Bill 5 amount"></td><td class="chk"><input type="checkbox" data-save id="bill5auto" aria-label="Bill 5 autopay"></td><td><input type="text" data-save id="bill5note" aria-label="Bill 5 notes"></td></tr>
+        <tr><td><input type="text" data-save id="bill6name" aria-label="Bill 6 name"></td><td><input type="text" data-save id="bill6due" aria-label="Bill 6 due date"></td><td><input type="number" min="0" data-save id="bill6amt" aria-label="Bill 6 amount"></td><td class="chk"><input type="checkbox" data-save id="bill6auto" aria-label="Bill 6 autopay"></td><td><input type="text" data-save id="bill6note" aria-label="Bill 6 notes"></td></tr>
+        <tr><td><input type="text" data-save id="bill7name" aria-label="Bill 7 name"></td><td><input type="text" data-save id="bill7due" aria-label="Bill 7 due date"></td><td><input type="number" min="0" data-save id="bill7amt" aria-label="Bill 7 amount"></td><td class="chk"><input type="checkbox" data-save id="bill7auto" aria-label="Bill 7 autopay"></td><td><input type="text" data-save id="bill7note" aria-label="Bill 7 notes"></td></tr>
+        <tr class="totalrow"><td class="totlabel">Total</td><td></td><td><input type="number" min="0" data-save id="billTotAmt" aria-label="Total monthly bills"></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. My money reset plan</h2>
+  <div class="grid2 compact">
+    <div><label for="planExtra">Extra amount toward debt each month ($)</label><input type="number" min="0" data-save id="planExtra"></div>
+    <div><label for="planFirst">Debt I will pay off first</label><input type="text" data-save id="planFirst"></div>
+    <div><label for="planCut">One bill I will cancel or lower</label><input type="text" data-save id="planCut"></div>
+    <div><label for="planSaved">Money saved each month from that change ($)</label><input type="number" min="0" data-save id="planSaved"></div>
+    <div><label for="planDate">Date of my first extra payment</label><input type="text" data-save id="planDate" placeholder="Example: Jan 15"></div>
+    <div><label for="planCheck">Date of my 30 day money check-in</label><input type="text" data-save id="planCheck" placeholder="Example: Jan 31"></div>
+  </div>
+
+  <footer>
+    <div><strong>Update it monthly:</strong> check balances and bills on the first of each month, then write the new total here.</div>
+    <div style="text-align:right">Made by <strong>Fullstacks.us</strong><br>Page 3 of 5</div>
+  </footer>
+</section>
+
+<!-- Page 4: weekly review page -->
+<section class="page" id="page4">
+  <header>
+    <div>
+      <h1>Weekly <span>Review</span></h1>
+      <p class="sub">Ten minutes once a week. Keep what works, fix what does not, pick the next three moves.</p>
+    </div>
+    <div class="brand"><strong>Fullstacks.us</strong>Expanded pack - Page 4 of 5</div>
+  </header>
+
+  <div class="grid2 compact" style="margin-top:12px">
+    <div><label for="wrWeek">Week of</label><input type="text" data-save id="wrWeek" placeholder="Example: Jan 1 to Jan 7"></div>
+    <div><label for="wrScore">This week's score, 1 to 10</label><input type="number" min="1" max="10" data-save id="wrScore"></div>
+  </div>
+
+  <h2>1. Three wins this week <small>- small wins count</small></h2>
+  <div class="compact">
+    <div style="margin-bottom:6px"><label for="wrWin1">Win 1</label><input type="text" data-save id="wrWin1"></div>
+    <div style="margin-bottom:6px"><label for="wrWin2">Win 2</label><input type="text" data-save id="wrWin2"></div>
+    <div><label for="wrWin3">Win 3</label><input type="text" data-save id="wrWin3"></div>
+  </div>
+
+  <h2>2. Progress on my three 2027 goals</h2>
+  <div class="goalhead">
+    <label>Goal</label><label>What moved this week</label><label>Next step</label>
+  </div>
+  <div class="compact">
+    <div class="goalrow">
+      <input type="text" data-save id="wrG1" aria-label="Goal 1"><input type="text" data-save id="wrG1move" aria-label="Goal 1 what moved"><input type="text" data-save id="wrG1next" aria-label="Goal 1 next step">
+    </div>
+    <div class="goalrow">
+      <input type="text" data-save id="wrG2" aria-label="Goal 2"><input type="text" data-save id="wrG2move" aria-label="Goal 2 what moved"><input type="text" data-save id="wrG2next" aria-label="Goal 2 next step">
+    </div>
+    <div class="goalrow">
+      <input type="text" data-save id="wrG3" aria-label="Goal 3"><input type="text" data-save id="wrG3move" aria-label="Goal 3 what moved"><input type="text" data-save id="wrG3next" aria-label="Goal 3 next step">
+    </div>
+  </div>
+
+  <h2>3. Money check</h2>
+  <div class="grid4 compact">
+    <div><label for="wrSaved">Saved this week ($)</label><input type="number" min="0" data-save id="wrSaved"></div>
+    <div><label for="wrDebtPaid">Extra debt paid ($)</label><input type="number" min="0" data-save id="wrDebtPaid"></div>
+    <div><label for="wrBillsDue">Bills due this week ($)</label><input type="number" min="0" data-save id="wrBillsDue"></div>
+    <div><label for="wrBillsPaid">All bills paid on time?</label><input type="text" data-save id="wrBillsPaid" placeholder="Yes or no"></div>
+  </div>
+
+  <h2>4. What got in the way, and what I will change</h2>
+  <textarea data-save id="wrObstacle" rows="2" aria-label="What got in the way and what I will change"></textarea>
+
+  <h2>5. Next week: top three priorities</h2>
+  <div class="compact">
+    <div style="margin-bottom:6px"><label for="wrP1">Priority 1</label><input type="text" data-save id="wrP1"></div>
+    <div style="margin-bottom:6px"><label for="wrP2">Priority 2</label><input type="text" data-save id="wrP2"></div>
+    <div><label for="wrP3">Priority 3</label><input type="text" data-save id="wrP3"></div>
+  </div>
+
+  <footer>
+    <div><strong>Bad week?</strong> Skip the blame. Write the next action and start again tomorrow.</div>
+    <div style="text-align:right">Made by <strong>Fullstacks.us</strong><br>Page 4 of 5</div>
+  </footer>
+</section>
+
+<!-- Page 5: monthly habit tracker -->
+<section class="page" id="page5">
+  <header>
+    <div>
+      <h1>Monthly <span>Habit Tracker</span></h1>
+      <p class="sub">One square a day. Tick it and do not grade it. Print one copy for each month.</p>
+    </div>
+    <div class="brand"><strong>Fullstacks.us</strong>Expanded pack - Page 5 of 5</div>
+  </header>
+
+  <div class="grid3 compact" style="margin-top:12px">
+    <div><label for="habMonth">Month</label><input type="text" data-save id="habMonth" placeholder="Example: January"></div>
+    <div><label for="habYear">Year</label><input type="text" data-save id="habYear" placeholder="2027"></div>
+    <div><label for="habReward">My reward when I finish the month</label><input type="text" data-save id="habReward" placeholder="Small and real"></div>
+  </div>
+
+  <h2>Habits and days <small>- tick each day you do the habit, then write the total at the end of the month</small></h2>
+  <div class="tablewrap">
+    <table class="ht">
+      <colgroup><col style="width:19%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:2.42%"><col style="width:5.98%"></colgroup>
+      <thead><tr><th class="hname">Habit</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th><th>Total</th></tr></thead>
+      <tbody id="habitRows"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div><strong>Missed a day?</strong> Start again the next day. Two days in a row is a pattern, not a failure.</div>
+    <div style="text-align:right">Made by <strong>Fullstacks.us</strong><br>Page 5 of 5</div>
+  </footer>
+</section>
+
+<script>
+  (function(){
+    var KEY = 'ny-reset-pack-2027-v1';
+    function collect(){
+      var data = {};
+      document.querySelectorAll('[data-save]').forEach(function(el){
+        data[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+      });
+      return data;
+    }
+    function save(){
+      try{ localStorage.setItem(KEY, JSON.stringify(collect())); }catch(e){}
+      var n = document.getElementById('savedNote');
+      if(n){
+        n.textContent = 'Saved on this device.';
+        setTimeout(function(){ n.textContent = ''; }, 1600);
+      }
+    }
+    function load(){
+      var raw; try{ raw = localStorage.getItem(KEY); }catch(e){}
+      if(!raw) return;
+      try{
+        var data = JSON.parse(raw);
+        Object.keys(data).forEach(function(id){
+          var el = document.getElementById(id); if(!el) return;
+          if(el.type === 'checkbox'){ el.checked = !!data[id]; } else { el.value = data[id]; }
+        });
+      }catch(e){}
+    }
+    // Build the 10 habit rows (habit name, 31 day boxes, monthly total).
+    var habitBody = document.getElementById('habitRows');
+    if(habitBody){
+      for(var h = 1; h <= 10; h++){
+        var tr = document.createElement('tr');
+        var cells = '<td class="hname"><input type="text" data-save id="hab' + h + 'name" aria-label="Habit ' + h + ' name"' +
+          (h === 1 ? ' placeholder="Walk 30 min"' : '') + '></td>';
+        for(var d = 1; d <= 31; d++){
+          cells += '<td><input type="checkbox" data-save id="hab' + h + 'd' + d + '"></td>';
+        }
+        cells += '<td class="total"><input type="number" min="0" max="31" data-save id="hab' + h + 'total" aria-label="Habit ' + h + ' monthly total"></td>';
+        tr.innerHTML = cells;
+        habitBody.appendChild(tr);
+      }
+    }
+    document.addEventListener('input', save);
+    document.addEventListener('change', save);
+    load();
+
+    var printBtn = document.getElementById('printBtn');
+    if(printBtn) printBtn.addEventListener('click', function(){ window.print(); });
+    var clearBtn = document.getElementById('clearBtn');
+    if(clearBtn) clearBtn.addEventListener('click', function(){
+      if(!confirm('Clear everything in all five pages?')) return;
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      document.querySelectorAll('[data-save]').forEach(function(el){
+        if(el.type === 'checkbox'){ el.checked = false; } else { el.value = ''; }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
