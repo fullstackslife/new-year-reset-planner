@@ -52,16 +52,32 @@
   .below .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
   .below a{color:var(--accent);font-weight:600}
   .saved{font-size:12px;color:var(--accent);min-height:16px}
+  .paid{max-width:880px;margin:0 auto 20px;padding:0 16px}
+  .paid .card{background:#fff;border:2px solid var(--accent);border-radius:14px;padding:20px 22px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 8px 30px rgba(20,35,50,.08)}
+  .paid .copy{flex:1 1 420px;min-width:0}
+  .paid .kicker{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b45309}
+  .paid h2{margin:4px 0 8px;font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+  .paid p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.5}
+  .paid ul{margin:0 0 8px;padding-left:18px;color:var(--ink);font-size:14px;line-height:1.55}
+  .paid li{margin-bottom:2px}
+  .paid .fine{font-size:12.5px;margin-bottom:0}
+  .paid .buybox{flex:0 0 200px;text-align:center}
+  .paid .price{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+  .paid .price span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .paid .btn.buy{display:inline-block;margin-top:12px;text-decoration:none;padding:11px 18px;font-size:15px;font-weight:600}
+  .paid .buy-note{margin-top:8px;font-size:12px;color:var(--muted)}
   @media (max-width:720px){
     .grid2,.grid3,.week{grid-template-columns:1fr}
     .money{grid-template-columns:1fr 1fr}
     .goal{grid-template-columns:28px 1fr}
     header{flex-direction:column}.brand{text-align:left}
+    .paid .card{padding:16px}
+    .paid .buybox{flex:1 1 100%;text-align:left}
   }
   @media print{
     @page{size:letter;margin:.45in}
     body{background:#fff}
-    .toolbar,.below{display:none !important}
+    .toolbar,.below,.paid{display:none !important}
     .sheet{max-width:none;margin:0;border:none;box-shadow:none;border-radius:0;padding:0}
     h1{font-size:26px} h2{margin:11px 0 6px}
     input,textarea{border-color:#bbb}
@@ -140,6 +156,30 @@
   </footer>
   <div class="saved" id="savedNote"></div>
 </main>
+
+<section class="paid" id="pack" aria-labelledby="packTitle">
+  <div class="card">
+    <div class="copy">
+      <div class="kicker">Expanded pack</div>
+      <h2 id="packTitle">New Year Reset Planner 2027: Expanded Pack</h2>
+      <p>The free page gets you started. The paid pack adds the pages that keep the plan going past January.</p>
+      <ul>
+        <li><strong>The one-page reset</strong> from this page, in the pack</li>
+        <li><strong>2027 month-by-month goal tracker:</strong> one goal and one action for each month</li>
+        <li><strong>Debt and bills reset worksheet:</strong> every debt, every bill, and one plan</li>
+        <li><strong>Weekly review page:</strong> three wins, a money check, and next week's three moves</li>
+        <li><strong>Monthly habit tracker:</strong> 10 habits across all 31 days</li>
+      </ul>
+      <p class="fine">5 pages. Prints on US Letter or saves as PDF. Fill it in on screen or by hand. Nothing is uploaded.</p>
+    </div>
+    <div class="buybox">
+      <div class="price">$12<span>one time</span></div>
+      <!-- Claude: replace PAYMENT_LINK below with the Stripe payment link from the Fullstacks Stripe account -->
+      <a class="btn buy" id="buyBtn" href="PAYMENT_LINK">Buy the pack - $12</a>
+      <div class="buy-note">One payment. No subscription.</div>
+    </div>
+  </div>
+</section>
 
 <div class="below">
   <div class="card">
